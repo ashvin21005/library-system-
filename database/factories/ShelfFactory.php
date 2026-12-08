@@ -18,7 +18,9 @@ class ShelfFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'code' => fake()->unique()->bothify('SHELF-###'),
+            'name' => fake()->words(2, true),
+            'description' => fake()->sentence(),
         ];
     }
 }

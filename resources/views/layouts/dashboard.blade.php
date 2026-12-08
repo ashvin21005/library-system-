@@ -22,6 +22,11 @@
                 @else
                     <a href="{{ route('portal') }}">My portal</a>
                 @endif
+                @if (auth()->user()->role->canAccessDashboard())
+                    <a href="{{ route('inventory.books.index') }}">Books</a>
+                    <a href="{{ route('inventory.categories.index') }}">Categories</a>
+                    <a href="{{ route('inventory.shelves.index') }}">Shelves</a>
+                @endif
             </nav>
             <form method="POST" action="{{ route('logout') }}" data-disable-submit>
                 @csrf

@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Phase 3: Inventory
+Phase 4: Borrowers and circulation
 
 ## Completed choices
 
@@ -92,3 +92,23 @@ Hand checks:
 
 Suggested commit:
 - `feat: add library login and role authorization`
+
+## Phase 3: Inventory - Complete
+
+Built:
+- Admin-managed categories and shelves with unique slugs/codes and guarded deletion
+- Paginated, searchable books and nested copy management with server-enforced role policies
+- ISBN hyphen normalization and unique accession-number validation
+- JPG/JPEG, PNG and WebP cover uploads with randomized filenames, 4 MB limit, replacement cleanup and an inline SVG title fallback
+- Book archiving and deletion guards for books/copies with loan history
+- Production boot ensures `public/storage` links to the configured public storage directory without modifying stored covers
+- Inventory navigation, responsive tables/forms and destructive-action confirmations
+
+Commands and checks:
+- `php artisan test --compact` - passed, 35 tests
+- `vendor/bin/pint --dirty --format agent` - passed
+- `php artisan route:list --path=inventory --verbose` - passed; all 26 routes require authentication, active-account and changed-password checks, plus Admin/Staff role middleware
+- `git diff --check` - passed
+
+Suggested commit:
+- `feat: add inventory management`

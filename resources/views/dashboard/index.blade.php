@@ -9,6 +9,11 @@
     </div>
     <section class="content-panel">
         <h2>Welcome, {{ auth()->user()->name }}</h2>
-        <p>Your library workspace is ready. Inventory and circulation tools will appear here as they are added.</p>
+        <p>Your library workspace is ready.</p>
+        <div class="action-row">
+            <a class="button" href="{{ route('inventory.books.index') }}">Manage inventory</a>
+            <a class="button button-secondary" href="{{ route('inventory.categories.index') }}">Categories</a>
+            <a class="button button-secondary" href="{{ route('inventory.shelves.index') }}">Shelves</a>
+        </div>
     </section>
 @endsection

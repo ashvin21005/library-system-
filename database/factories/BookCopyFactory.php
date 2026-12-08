@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enums\CopyStatus;
+use App\Models\Book;
 use App\Models\BookCopy;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +20,12 @@ class BookCopyFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'book_id' => Book::factory(),
+            'shelf_id' => null,
+            'accession_number' => fake()->unique()->numerify('ACC-######'),
+            'status' => CopyStatus::Available,
+            'condition_notes' => null,
+            'acquired_at' => today()->toDateString(),
         ];
     }
 }

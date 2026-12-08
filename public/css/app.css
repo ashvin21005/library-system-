@@ -53,7 +53,9 @@ button,
 
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
     outline: 3px solid #e6a700;
     outline-offset: 3px;
 }
@@ -406,6 +408,178 @@ h2 {
     padding: 1.5rem;
 }
 
+.action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.inventory-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.inventory-toolbar .form-field {
+    flex: 1 1 280px;
+    margin: 0;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #8a969f;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-field input[type="checkbox"] {
+    width: 1.25rem;
+    min-height: 1.25rem;
+    accent-color: var(--green);
+}
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    text-align: left;
+}
+
+.inventory-table th,
+.inventory-table td {
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.inventory-table th {
+    background: #f1f5f2;
+    color: var(--navy-dark);
+    white-space: nowrap;
+}
+
+.inventory-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.table-actions .button,
+.table-actions button {
+    min-height: 44px;
+    padding: 0.4rem 0.7rem;
+}
+
+.button-danger {
+    border-color: var(--bad-text);
+    background: var(--bad-text);
+    color: #fff;
+}
+
+.button-danger:hover {
+    border-color: #6f1414;
+    background: #6f1414;
+    color: #fff;
+}
+
+.status-badge {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #f1f5f2;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.book-cover {
+    display: block;
+    width: 64px;
+    height: 88px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #f1f5f2;
+    object-fit: cover;
+}
+
+.book-cover-large {
+    width: 160px;
+    height: 220px;
+}
+
+.inventory-form {
+    width: min(100%, 760px);
+}
+
+.inventory-form .form-field input[aria-invalid="true"],
+.inventory-form .form-field select[aria-invalid="true"],
+.inventory-form .form-field textarea[aria-invalid="true"] {
+    border: 2px solid var(--bad-text);
+}
+
+.pagination-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.book-details {
+    display: grid;
+    grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.book-details dl {
+    display: grid;
+    grid-template-columns: minmax(110px, 160px) minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+    margin: 0 0 1.25rem;
+}
+
+.book-details dt {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.book-details dd {
+    margin: 0;
+}
+
 .print-content {
     max-width: 1100px;
     margin: 0 auto;
@@ -475,6 +649,19 @@ h2 {
     .dashboard-content {
         width: min(100% - 1.25rem, 1200px);
         padding: 1.25rem 0;
+    }
+
+    .book-details {
+        grid-template-columns: 1fr;
+    }
+
+    .book-details dl {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+
+    .book-details dd {
+        margin-bottom: 0.65rem;
     }
 }
 
