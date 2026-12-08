@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Phase 0: Foundation
+Phase 3: Inventory
 
 ## Completed choices
 
@@ -65,3 +65,30 @@ Hand checks:
 
 Suggested commit:
 - `feat: add library database and seeders`
+
+## Phase 2: Design system and login - Complete
+
+Built:
+- Responsive public, dashboard and print layouts with shared alerts
+- Local CSS and JavaScript, responsive navigation, skip link, focus treatment and submit-button protection
+- Database-independent 403, 404, 419, 429, 500 and 503 pages
+- Username/password session login, username-plus-IP rate limiting and logout
+- Inactive-account enforcement, role middleware, forced password changes and role policies
+- Sensitive account and circulation fields excluded from request mass assignment
+- Required security response headers
+
+Commands and checks:
+- `php artisan route:list` - passed
+- `php artisan test --compact` - passed, 24 tests
+- `vendor/bin/pint --dirty --format agent` - passed
+- Local homepage and login returned HTTP 200
+- Browser inspection at 360px, 768px and 1280px showed no horizontal page overflow
+- Login and borrower portal render `noindex, nofollow`
+
+Hand checks:
+- Check the login and password-change forms on a phone-sized screen
+- Try a deactivated account and verify access is removed on the next request
+- Verify an Admin, Staff member and Borrower reach only their own portal
+
+Suggested commit:
+- `feat: add library login and role authorization`

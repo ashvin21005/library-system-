@@ -41,7 +41,7 @@ class DemoSeeder extends Seeder
             ]);
 
             for ($copyNumber = 1; $copyNumber <= 2; $copyNumber++) {
-                BookCopy::query()->create([
+                BookCopy::query()->forceCreate([
                     'book_id' => $book->id,
                     'shelf_id' => null,
                     'accession_number' => "DEMO-{$index}-{$copyNumber}",
@@ -65,13 +65,12 @@ class DemoSeeder extends Seeder
                 'section' => $borrowerIndex <= 8 ? 'Demo' : null,
                 'department' => $borrowerIndex > 8 ? 'Demo Department' : null,
                 'contact_info' => null,
-                'is_active' => true,
             ]);
 
             $borrower ??= $demoBorrower;
         }
-        $firstCopy->update(['status' => CopyStatus::Borrowed]);
-        BorrowTransaction::query()->create([
+        $firstCopy->forceFill(['status' => CopyStatus::Borrowed])->save();
+        BorrowTransaction::query()->forceCreate([
             'book_copy_id' => $firstCopy->id,
             'open_copy_id' => $firstCopy->id,
             'borrower_id' => $borrower->id,

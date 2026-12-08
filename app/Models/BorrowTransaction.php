@@ -16,7 +16,6 @@ class BorrowTransaction extends Model
 
     protected $fillable = [
         'book_copy_id',
-        'open_copy_id',
         'borrower_id',
         'issued_by',
         'received_by',
@@ -24,8 +23,6 @@ class BorrowTransaction extends Model
         'due_date',
         'return_date',
         'renewal_count',
-        'status',
-        'fine_amount',
         'remarks',
     ];
 

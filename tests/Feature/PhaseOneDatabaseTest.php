@@ -75,7 +75,7 @@ class PhaseOneDatabaseTest extends TestCase
             'is_featured' => false,
             'archived_at' => null,
         ]);
-        $copy = BookCopy::query()->create([
+        $copy = BookCopy::query()->forceCreate([
             'book_id' => $book->id,
             'shelf_id' => null,
             'accession_number' => 'TEST-001',
@@ -111,10 +111,10 @@ class PhaseOneDatabaseTest extends TestCase
             'remarks' => null,
         ];
 
-        BorrowTransaction::query()->create($loan);
+        BorrowTransaction::query()->forceCreate($loan);
 
         $this->expectException(UniqueConstraintViolationException::class);
-        BorrowTransaction::query()->create($loan);
+        BorrowTransaction::query()->forceCreate($loan);
     }
 
     public function test_demo_seeder_creates_fictional_inventory_and_overdue_loan(): void

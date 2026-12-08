@@ -24,7 +24,6 @@ class Borrower extends Model
         'section',
         'department',
         'contact_info',
-        'is_active',
     ];
 
     protected function casts(): array

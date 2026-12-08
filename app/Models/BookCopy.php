@@ -18,7 +18,6 @@ class BookCopy extends Model
         'book_id',
         'shelf_id',
         'accession_number',
-        'status',
         'condition_notes',
         'acquired_at',
     ];
