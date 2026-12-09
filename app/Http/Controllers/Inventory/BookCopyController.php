@@ -42,7 +42,7 @@ class BookCopyController extends Controller
             'shelves' => Shelf::query()->orderBy('code')->get(),
             'statuses' => array_filter(
                 CopyStatus::cases(),
-                static fn (CopyStatus $status): bool => $status !== CopyStatus::Borrowed,
+                static fn (CopyStatus $status): bool => ! in_array($status, [CopyStatus::Borrowed, CopyStatus::Lost], true),
             ),
         ]);
     }
@@ -69,7 +69,7 @@ class BookCopyController extends Controller
             'shelves' => Shelf::query()->orderBy('code')->get(),
             'statuses' => array_filter(
                 CopyStatus::cases(),
-                static fn (CopyStatus $status): bool => $status !== CopyStatus::Borrowed,
+                static fn (CopyStatus $status): bool => ! in_array($status, [CopyStatus::Borrowed, CopyStatus::Lost], true),
             ),
         ]);
     }

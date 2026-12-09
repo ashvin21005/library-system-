@@ -2,10 +2,14 @@
 
 use App\Http\Controllers\Auth\PasswordChangeController;
 use App\Http\Controllers\Auth\SessionController;
+use App\Http\Controllers\Circulation\BorrowerController;
+use App\Http\Controllers\Circulation\CirculationDeskController;
+use App\Http\Controllers\Circulation\LoanController;
 use App\Http\Controllers\Inventory\BookController;
 use App\Http\Controllers\Inventory\BookCopyController;
 use App\Http\Controllers\Inventory\CategoryController;
 use App\Http\Controllers\Inventory\ShelfController;
+use App\Http\Controllers\Portal\LoanController as PortalLoanController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
 
@@ -30,6 +34,9 @@ Route::middleware(['auth', 'active', 'password.changed'])->group(function (): vo
     Route::get('/portal', static fn (): View => view('portal.index'))
         ->middleware('role:borrower')
         ->name('portal');
+    Route::get('/portal/loans', [PortalLoanController::class, 'index'])
+        ->middleware('role:borrower')
+        ->name('portal.loans.index');
 
     Route::prefix('inventory')
         ->name('inventory.')
@@ -59,4 +66,28 @@ Route::middleware(['auth', 'active', 'password.changed'])->group(function (): vo
                 ->scopeBindings()
                 ->name('books.copies.destroy');
         });
+
+    Route::middleware('role:admin,staff')->group(function (): void {
+        Route::resource('borrowers', BorrowerController::class)->except(['destroy']);
+        Route::patch('borrowers/{borrower}/active', [BorrowerController::class, 'setActive'])
+            ->name('borrowers.active');
+        Route::post('borrowers/{borrower}/login', [BorrowerController::class, 'createLogin'])
+            ->name('borrowers.login.create');
+        Route::put('borrowers/{borrower}/login', [BorrowerController::class, 'resetLogin'])
+            ->name('borrowers.login.reset');
+        Route::get('/circulation', [CirculationDeskController::class, 'index'])
+            ->name('circulation.desk');
+        Route::post('/circulation/issue', [CirculationDeskController::class, 'issue'])
+            ->name('circulation.issue');
+        Route::get('/circulation/loans', [LoanController::class, 'index'])
+            ->name('circulation.loans.index');
+        Route::post('/circulation/loans/{transaction}/return', [LoanController::class, 'recordReturn'])
+            ->name('circulation.loans.return');
+        Route::post('/circulation/loans/{transaction}/renew', [LoanController::class, 'renew'])
+            ->name('circulation.loans.renew');
+        Route::post('/circulation/loans/{transaction}/lost', [LoanController::class, 'markLost'])
+            ->name('circulation.loans.lost');
+        Route::patch('/circulation/loans/{transaction}/fine', [LoanController::class, 'overrideFine'])
+            ->name('circulation.loans.fine');
+    });
 });

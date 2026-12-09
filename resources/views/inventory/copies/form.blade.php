@@ -37,8 +37,8 @@
             @if ($copy->exists)
                 <div class="form-field">
                     <label for="status">Copy status</label>
-                    @if ($copy->status === \App\Enums\CopyStatus::Borrowed)
-                        <p id="status"><span class="status-badge">Borrowed</span> Status is managed by circulation.</p>
+                    @if (in_array($copy->status, [\App\Enums\CopyStatus::Borrowed, \App\Enums\CopyStatus::Lost], true))
+                        <p id="status"><span class="status-badge">{{ ucfirst($copy->status->value) }}</span> Status is managed by circulation.</p>
                     @else
                         <select id="status" name="status" @error('status') aria-invalid="true" aria-describedby="status-error" @enderror>
                             @foreach ($statuses as $status)

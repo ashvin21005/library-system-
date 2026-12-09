@@ -26,6 +26,11 @@
                     <a href="{{ route('inventory.books.index') }}">Books</a>
                     <a href="{{ route('inventory.categories.index') }}">Categories</a>
                     <a href="{{ route('inventory.shelves.index') }}">Shelves</a>
+                    <a href="{{ route('borrowers.index') }}">Borrowers</a>
+                    <a href="{{ route('circulation.desk') }}">Circulation desk</a>
+                    <a href="{{ route('circulation.loans.index') }}">Loans</a>
+                @else
+                    <a href="{{ route('portal.loans.index') }}">My books and history</a>
                 @endif
             </nav>
             <form method="POST" action="{{ route('logout') }}" data-disable-submit>

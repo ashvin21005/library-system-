@@ -207,6 +207,13 @@ class InventoryTest extends TestCase
         ])->assertSessionHasErrors('status');
         $this->assertSame(CopyStatus::Borrowed, $copy->fresh()->status);
 
+        $lostCopy = BookCopy::factory()->create(['book_id' => $book->id]);
+        $this->put(route('inventory.books.copies.update', [$book, $lostCopy]), [
+            'accession_number' => $lostCopy->accession_number,
+            'status' => CopyStatus::Lost->value,
+        ])->assertSessionHasErrors('status');
+        $this->assertSame(CopyStatus::Available, $lostCopy->fresh()->status);
+
         $deletableCopy = BookCopy::factory()->create(['book_id' => $book->id]);
         $this->delete(route('inventory.books.copies.destroy', [$book, $deletableCopy]))
             ->assertRedirect(route('inventory.books.copies.index', $book));
