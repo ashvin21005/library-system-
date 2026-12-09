@@ -5,15 +5,13 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Announcement;
 use App\Models\Book;
-use App\Models\Setting;
+use App\Services\SettingsService;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(SettingsService $settings): View
     {
-        $libraryHours = Setting::query()->where('key', 'library_hours')->value('value');
-
         return view('home', [
             'featuredBooks' => Book::query()
                 ->visible()
@@ -38,9 +36,7 @@ class HomeController extends Controller
                 ->orderByDesc('id')
                 ->limit(3)
                 ->get(),
-            'libraryHours' => is_string($libraryHours) && trim($libraryHours) !== ''
-                ? $libraryHours
-                : '[Library Hours]',
+            'libraryHours' => $settings->all()['library_hours'],
         ]);
     }
 }

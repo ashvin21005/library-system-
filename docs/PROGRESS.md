@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Phase 5: Public portal
+Phase 5: Public portal - Complete
 
 ## Completed choices
 
@@ -133,6 +133,23 @@ Hand checks:
 - Issue a copy, verify its due date and availability, then return it and verify availability or damaged status
 - Try a due-today and overdue loan, renewal limit, borrower limit, and Admin-only lost/fine actions
 - Confirm borrower accounts see only their own history, and fine fields stay hidden while fines are disabled
+
+## Phase 5: Public portal - Complete
+
+Built:
+- Dynamic public home page with featured and newly added books, published announcements and library hours
+- Public catalog search by title, author, ISBN and accession number, with category, grade-level and availability filters, whitelisted sorting and URL-preserving pagination
+- Public book details with current available-copy counts and shelf locations; archived books remain hidden
+- Published-only announcement and event lists and details, borrowing rules from current settings, and safe About and Contact pages
+- Validated, rate-limited contact inquiries with a honeypot field
+- Public navigation and responsive book-card, filter and pagination layouts; unique accessible IDs for repeated inline book-cover SVGs
+
+Commands and checks:
+- `php artisan test --compact` - passed, 77 tests and 545 assertions
+- `vendor/bin/pint --dirty --format agent` - passed
+- `php artisan route:list --verbose` - passed; public routes are accessible without authentication and contact submissions use a 5-per-minute throttle
+- Browser inspection at 360px, 768px and 1280px showed no horizontal page overflow and the mobile menu control switches at the expected widths
+- `git diff --check` and `git diff --cached --check` - passed
 
 Suggested commit:
 - `feat: add borrower and circulation workflows`

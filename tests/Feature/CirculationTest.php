@@ -46,6 +46,10 @@ class CirculationTest extends TestCase
             'subject_type' => BorrowTransaction::class,
             'subject_id' => $loan->id,
         ]);
+        $this->assertDatabaseHas('activity_logs', [
+            'action' => 'loan_issued',
+            'description' => "Issued copy {$copy->accession_number}.",
+        ]);
     }
 
     public function test_due_today_is_not_overdue_and_does_not_block_another_issue(): void

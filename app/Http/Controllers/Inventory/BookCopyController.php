@@ -79,23 +79,36 @@ class BookCopyController extends Controller
         $data = $request->validated();
         $status = isset($data['status']) ? CopyStatus::from($data['status']) : null;
         unset($data['status']);
-        $copy->fill($data);
 
-        if ($status !== null) {
-            if ($copy->status === CopyStatus::Borrowed || $copy->transactions()->open()->exists()) {
-                throw ValidationException::withMessages([
-                    'status' => 'A borrowed copy must be changed through the circulation desk.',
-                ]);
+        $accessionNumber = DB::transaction(function () use ($copy, $data, $status): string {
+            $lockedCopy = BookCopy::query()
+                ->whereKey($copy->getKey())
+                ->lockForUpdate()
+                ->firstOrFail();
+            $lockedCopy->fill($data);
+
+            if ($status !== null) {
+                if (
+                    $lockedCopy->status === CopyStatus::Borrowed
+                    || $lockedCopy->status === CopyStatus::Lost
+                    || $lockedCopy->transactions()->open()->exists()
+                ) {
+                    throw ValidationException::withMessages([
+                        'status' => 'Borrowed and lost copies cannot be changed through inventory editing.',
+                    ]);
+                }
+
+                $lockedCopy->forceFill(['status' => $status]);
             }
 
-            $copy->forceFill(['status' => $status]);
-        }
+            $lockedCopy->save();
 
-        $copy->save();
+            return $lockedCopy->accession_number;
+        });
 
         return redirect()
             ->route('inventory.books.copies.index', $book)
-            ->with('status', "Copy {$copy->accession_number} updated.");
+            ->with('status', "Copy {$accessionNumber} updated.");
     }
 
     public function destroy(DeleteBookCopyRequest $request, Book $book, BookCopy $copy): RedirectResponse

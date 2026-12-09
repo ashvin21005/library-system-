@@ -12,9 +12,9 @@
         <div class="inventory-toolbar">
             <div>
                 @if ($borrower->is_active)
-                    <span class="status-badge">Active borrower</span>
+                    <span class="status-badge status-active">Active borrower</span>
                 @else
-                    <span class="status-badge">Inactive borrower</span>
+                    <span class="status-badge status-inactive">Inactive borrower</span>
                 @endif
                 <p>{{ $borrower->open_loans_count }} open loan(s)</p>
             </div>
@@ -131,9 +131,9 @@
                             <td>{{ $loan->return_date?->format('M j, Y') ?: '—' }}</td>
                             <td>
                                 @if ($loan->status === \App\Enums\LoanStatus::Open && $loan->due_date->isBefore(today()))
-                                    <span class="status-badge">Overdue</span>
+                                    <span class="status-badge status-overdue">Overdue</span>
                                 @else
-                                    <span class="status-badge">{{ ucfirst($loan->status->value) }}</span>
+                                    <span class="status-badge status-{{ $loan->status->value }}">{{ ucfirst($loan->status->value) }}</span>
                                 @endif
                             </td>
                             @if ($finesEnabled)

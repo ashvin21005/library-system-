@@ -32,7 +32,7 @@
                     @forelse ($copies as $copy)
                         <tr>
                             <td><strong>{{ $copy->accession_number }}</strong></td>
-                            <td><span class="status-badge">{{ ucfirst($copy->status->value) }}</span></td>
+                            <td><span class="status-badge status-{{ $copy->status->value }}">{{ ucfirst($copy->status->value) }}</span></td>
                             <td>{{ $copy->shelf ? $copy->shelf->code.' - '.$copy->shelf->name : 'Unassigned' }}</td>
                             <td>{{ $copy->acquired_at?->format('M j, Y') ?: 'Not recorded' }}</td>
                             <td>

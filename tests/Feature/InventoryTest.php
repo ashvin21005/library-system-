@@ -130,7 +130,7 @@ class InventoryTest extends TestCase
 
         $this->get(route('inventory.books.show', $book))
             ->assertSee('The Forest Library')
-            ->assertSee('book-cover-title-'.$book->id);
+            ->assertSee('book-cover-title-cover-'.$book->id);
     }
 
     public function test_nested_copy_routes_cannot_access_a_copy_from_another_book(): void
@@ -213,6 +213,13 @@ class InventoryTest extends TestCase
             'status' => CopyStatus::Lost->value,
         ])->assertSessionHasErrors('status');
         $this->assertSame(CopyStatus::Available, $lostCopy->fresh()->status);
+
+        $lostCopy->forceFill(['status' => CopyStatus::Lost])->save();
+        $this->put(route('inventory.books.copies.update', [$book, $lostCopy]), [
+            'accession_number' => $lostCopy->accession_number,
+            'status' => CopyStatus::Available->value,
+        ])->assertSessionHasErrors('status');
+        $this->assertSame(CopyStatus::Lost, $lostCopy->fresh()->status);
 
         $deletableCopy = BookCopy::factory()->create(['book_id' => $book->id]);
         $this->delete(route('inventory.books.copies.destroy', [$book, $deletableCopy]))

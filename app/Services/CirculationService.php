@@ -92,7 +92,7 @@ class CirculationService
             ]);
 
             $copy->forceFill(['status' => CopyStatus::Borrowed])->save();
-            $this->log($issuedBy, 'loan_issued', $transaction, "Issued {$copy->accession_number} to {$lockedBorrower->borrower_no}.");
+            $this->log($issuedBy, 'loan_issued', $transaction, "Issued copy {$copy->accession_number}.");
 
             return $transaction;
         }, 3);

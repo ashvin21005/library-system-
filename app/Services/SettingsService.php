@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Setting;
+use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 use RuntimeException;
 
@@ -19,7 +20,47 @@ class SettingsService
         'max_renewals' => '1',
         'block_overdue_loans' => '1',
         'fine_per_overdue_day' => '0.00',
+        'school_address' => '[School Address]',
+        'librarian_name' => '[Librarian Name]',
+        'school_email' => '[School Email]',
+        'school_phone' => '[School Phone]',
+        'library_hours' => '[Library Hours]',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    public function all(): array
+    {
+        $storedValues = Setting::query()->pluck('value', 'key')->all();
+        $settings = self::DEFAULTS;
+
+        foreach ($storedValues as $key => $value) {
+            if (array_key_exists($key, self::DEFAULTS) && is_string($value) && trim($value) !== '') {
+                $settings[$key] = $value;
+            }
+        }
+
+        return $settings;
+    }
+
+    /**
+     * @param  array<string, string>  $values
+     */
+    public function update(array $values): void
+    {
+        foreach ($values as $key => $value) {
+            if (! array_key_exists($key, self::DEFAULTS)) {
+                throw new InvalidArgumentException("Unknown library setting [{$key}].");
+            }
+        }
+
+        DB::transaction(function () use ($values): void {
+            foreach ($values as $key => $value) {
+                Setting::query()->updateOrCreate(['key' => $key], ['value' => $value]);
+            }
+        });
+    }
 
     public function integer(string $key): int
     {

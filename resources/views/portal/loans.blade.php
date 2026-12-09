@@ -33,9 +33,9 @@
                             <td>{{ $loan->return_date?->format('M j, Y') ?: '—' }}</td>
                             <td>
                                 @if ($loan->status === \App\Enums\LoanStatus::Open && $loan->due_date->isBefore(today()))
-                                    <span class="status-badge">Overdue</span>
+                                    <span class="status-badge status-overdue">Overdue</span>
                                 @else
-                                    <span class="status-badge">{{ ucfirst($loan->status->value) }}</span>
+                                    <span class="status-badge status-{{ $loan->status->value }}">{{ ucfirst($loan->status->value) }}</span>
                                 @endif
                             </td>
                         </tr>

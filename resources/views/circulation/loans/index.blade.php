@@ -36,7 +36,13 @@
                             <td>{{ $loan->copy->book->title }}<br><span class="field-hint">{{ $loan->copy->accession_number }}</span></td>
                             <td>{{ $loan->borrow_date->format('M j, Y') }}</td>
                             <td>{{ $loan->due_date->format('M j, Y') }}</td>
-                            <td><span class="status-badge">{{ $isOverdue ? 'Overdue' : ucfirst($loan->status->value) }}</span></td>
+                            <td>
+                                @if ($isOverdue)
+                                    <span class="status-badge status-overdue">Overdue</span>
+                                @else
+                                    <span class="status-badge status-{{ $loan->status->value }}">{{ ucfirst($loan->status->value) }}</span>
+                                @endif
+                            </td>
                             @if ($finesEnabled)
                                 <td>{{ (float) $loan->fine_amount > 0 ? number_format((float) $loan->fine_amount, 2) : '—' }}</td>
                             @endif

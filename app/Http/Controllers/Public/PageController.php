@@ -3,34 +3,22 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Models\Setting;
 use App\Services\SettingsService;
 use Illuminate\View\View;
 
 class PageController extends Controller
 {
-    /**
-     * @var array<string, string>
-     */
-    private const PUBLIC_SETTING_DEFAULTS = [
-        'school_address' => '[School Address]',
-        'librarian_name' => '[Librarian Name]',
-        'school_email' => '[School Email]',
-        'school_phone' => '[School Phone]',
-        'library_hours' => '[Library Hours]',
-    ];
-
-    public function about(): View
+    public function about(SettingsService $settings): View
     {
         return view('pages.about', [
-            'settings' => $this->publicSettings(),
+            'settings' => $this->publicSettings($settings),
         ]);
     }
 
     public function rules(SettingsService $settings): View
     {
         return view('pages.rules', [
-            'settings' => $this->publicSettings(),
+            'settings' => $this->publicSettings($settings),
             'studentLimit' => $settings->integer('max_books_student'),
             'teacherLimit' => $settings->integer('max_books_teacher'),
             'studentLoanDays' => $settings->integer('loan_days_student'),
@@ -41,28 +29,21 @@ class PageController extends Controller
         ]);
     }
 
-    public function contact(): View
+    public function contact(SettingsService $settings): View
     {
         return view('pages.contact', [
-            'settings' => $this->publicSettings(),
+            'settings' => $this->publicSettings($settings),
         ]);
     }
 
     /**
      * @return array<string, string>
      */
-    private function publicSettings(): array
+    private function publicSettings(SettingsService $settings): array
     {
-        $values = Setting::query()
-            ->whereIn('key', array_keys(self::PUBLIC_SETTING_DEFAULTS))
-            ->pluck('value', 'key')
-            ->all();
-
-        foreach (self::PUBLIC_SETTING_DEFAULTS as $key => $default) {
-            $value = $values[$key] ?? null;
-            $values[$key] = is_string($value) && trim($value) !== '' ? $value : $default;
-        }
-
-        return $values;
+        return array_intersect_key(
+            $settings->all(),
+            array_flip(['school_address', 'librarian_name', 'school_email', 'school_phone', 'library_hours']),
+        );
     }
 }

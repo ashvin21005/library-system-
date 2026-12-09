@@ -57,19 +57,27 @@ class PublicPortalTest extends TestCase
     public function test_catalog_search_escapes_like_wildcards(): void
     {
         $category = Category::factory()->create();
-        Book::factory()->create([
-            'category_id' => $category->id,
-            'title' => '100% Fun',
-        ]);
-        Book::factory()->create([
-            'category_id' => $category->id,
-            'title' => '100X Fun',
-        ]);
+        $searchCases = [
+            ['100%', '100% Fun', '100X Fun'],
+            ['Forest_', 'Forest_Story', 'ForestXStory'],
+            ['C:\\', 'C:\\Library Books', 'C:Library Books'],
+        ];
 
-        $this->get(route('catalog.index', ['q' => '100%']))
-            ->assertOk()
-            ->assertSee('100% Fun')
-            ->assertDontSee('100X Fun');
+        foreach ($searchCases as [$search, $matchingTitle, $nonMatchingTitle]) {
+            Book::factory()->create([
+                'category_id' => $category->id,
+                'title' => $matchingTitle,
+            ]);
+            Book::factory()->create([
+                'category_id' => $category->id,
+                'title' => $nonMatchingTitle,
+            ]);
+
+            $this->get(route('catalog.index', ['q' => $search]))
+                ->assertOk()
+                ->assertSee($matchingTitle)
+                ->assertDontSee($nonMatchingTitle);
+        }
     }
 
     public function test_catalog_filters_by_category_grade_level_and_availability(): void

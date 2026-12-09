@@ -43,11 +43,11 @@
                             <td>{{ $borrower->open_loans_count }}</td>
                             <td>
                                 @if (! $borrower->is_active)
-                                    <span class="status-badge">Inactive</span>
+                                    <span class="status-badge status-inactive">Inactive</span>
                                 @elseif ($borrower->user)
-                                    <span class="status-badge">Login active</span>
+                                    <span class="status-badge status-active">Login active</span>
                                 @else
-                                    <span class="status-badge">No login</span>
+                                    <span class="status-badge status-neutral">No login</span>
                                 @endif
                             </td>
                             <td><a class="button button-secondary" href="{{ route('borrowers.show', $borrower) }}">View</a></td>

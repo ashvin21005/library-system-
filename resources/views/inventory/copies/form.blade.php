@@ -38,7 +38,7 @@
                 <div class="form-field">
                     <label for="status">Copy status</label>
                     @if (in_array($copy->status, [\App\Enums\CopyStatus::Borrowed, \App\Enums\CopyStatus::Lost], true))
-                        <p id="status"><span class="status-badge">{{ ucfirst($copy->status->value) }}</span> Status is managed by circulation.</p>
+                        <p id="status"><span class="status-badge status-{{ $copy->status->value }}">{{ ucfirst($copy->status->value) }}</span> Status is managed by circulation.</p>
                     @else
                         <select id="status" name="status" @error('status') aria-invalid="true" aria-describedby="status-error" @enderror>
                             @foreach ($statuses as $status)

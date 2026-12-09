@@ -7,7 +7,7 @@
         <p class="eyebrow">Inventory</p>
         <h1>{{ $book->title }}</h1>
         @if ($book->archived_at)
-            <p><span class="status-badge">Archived</span></p>
+            <p><span class="status-badge status-archived">Archived</span></p>
         @endif
     </div>
     <section class="content-panel">

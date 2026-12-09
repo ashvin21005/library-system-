@@ -1,10 +1,17 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
+use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Auth\PasswordChangeController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\Circulation\BorrowerController;
 use App\Http\Controllers\Circulation\CirculationDeskController;
 use App\Http\Controllers\Circulation\LoanController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Inventory\BookController;
 use App\Http\Controllers\Inventory\BookCopyController;
 use App\Http\Controllers\Inventory\CategoryController;
@@ -48,7 +55,7 @@ Route::middleware(['auth', 'active', 'password.changed'])->group(function (): vo
     Route::get('/password/change', [PasswordChangeController::class, 'edit'])->name('password.change.edit');
     Route::put('/password/change', [PasswordChangeController::class, 'update'])->name('password.change.update');
 
-    Route::get('/dashboard', static fn (): View => view('dashboard.index'))
+    Route::get('/dashboard', DashboardController::class)
         ->middleware('role:admin,staff')
         ->name('dashboard');
 
@@ -110,5 +117,44 @@ Route::middleware(['auth', 'active', 'password.changed'])->group(function (): vo
             ->name('circulation.loans.lost');
         Route::patch('/circulation/loans/{transaction}/fine', [LoanController::class, 'overrideFine'])
             ->name('circulation.loans.fine');
+
+        Route::prefix('reports')
+            ->name('reports.')
+            ->group(function (): void {
+                Route::get('/', [ReportController::class, 'index'])->name('index');
+                Route::get('/{report}', [ReportController::class, 'show'])
+                    ->where('report', 'most-borrowed|overdue|circulation|inventory')
+                    ->name('show');
+                Route::get('/{report}/print', [ReportController::class, 'print'])
+                    ->where('report', 'most-borrowed|overdue|circulation|inventory')
+                    ->name('print');
+            });
     });
+
+    Route::prefix('reports')
+        ->name('reports.')
+        ->middleware('role:admin')
+        ->group(function (): void {
+            Route::get('/{report}/csv', [ReportController::class, 'exportCsv'])
+                ->where('report', 'most-borrowed|overdue|circulation|inventory')
+                ->name('csv');
+        });
+
+    Route::prefix('admin')
+        ->name('admin.')
+        ->middleware('role:admin')
+        ->group(function (): void {
+            Route::resource('announcements', AdminAnnouncementController::class)->except(['show']);
+            Route::get('inquiries', [AdminInquiryController::class, 'index'])->name('inquiries.index');
+            Route::get('inquiries/{inquiry}', [AdminInquiryController::class, 'show'])->name('inquiries.show');
+            Route::patch('inquiries/{inquiry}/read', [AdminInquiryController::class, 'markRead'])
+                ->name('inquiries.read');
+            Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
+            Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
+            Route::resource('staff', StaffController::class)->except(['show', 'destroy']);
+            Route::patch('staff/{staff}/active', [StaffController::class, 'setActive'])->name('staff.active');
+            Route::put('staff/{staff}/password', [StaffController::class, 'resetPassword'])
+                ->name('staff.password.reset');
+            Route::get('activity-log', [ActivityLogController::class, 'index'])->name('activity-log.index');
+        });
 });

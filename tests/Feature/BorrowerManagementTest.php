@@ -95,6 +95,13 @@ class BorrowerManagementTest extends TestCase
 
         $this->assertTrue($borrower->fresh()->is_active);
         $this->assertTrue($login->fresh()->is_active);
+        $this->assertDatabaseHas('activity_logs', [
+            'action' => 'borrower_deactivated',
+            'description' => 'Deactivated a borrower account.',
+        ]);
+        $this->assertDatabaseMissing('activity_logs', [
+            'description' => 'Deactivated '.$borrower->borrower_no.'.',
+        ]);
     }
 
     public function test_admin_can_create_and_reset_borrower_login_with_forced_password_change(): void
@@ -114,6 +121,13 @@ class BorrowerManagementTest extends TestCase
         $this->assertSame($borrower->id, $login->borrower->id);
         $this->assertTrue($login->must_change_password);
         $this->assertTrue(Hash::check('TemporaryPassword123', $login->password));
+        $this->assertDatabaseHas('activity_logs', [
+            'action' => 'borrower_login_created',
+            'description' => 'Updated login access for a borrower.',
+        ]);
+        $this->assertDatabaseMissing('activity_logs', [
+            'description' => 'Updated login access for '.$borrower->borrower_no.'.',
+        ]);
 
         $login->forceFill(['must_change_password' => false])->save();
         $this->put(route('borrowers.login.reset', $borrower), [

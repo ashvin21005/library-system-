@@ -92,4 +92,29 @@ class UserPolicy
     {
         return $user->role === UserRole::Admin;
     }
+
+    public function updateStaff(User $user, User $target): bool
+    {
+        return $user->role === UserRole::Admin && $target->role === UserRole::Staff;
+    }
+
+    public function activateStaff(User $user, User $target): bool
+    {
+        return $user->role === UserRole::Admin
+            && $target->role === UserRole::Staff
+            && ! $target->is_active;
+    }
+
+    public function deactivateStaff(User $user, User $target): bool
+    {
+        return $user->role === UserRole::Admin
+            && $user->id !== $target->id
+            && $target->role === UserRole::Staff
+            && $target->is_active;
+    }
+
+    public function resetStaffPassword(User $user, User $target): bool
+    {
+        return $user->role === UserRole::Admin && $target->role === UserRole::Staff;
+    }
 }

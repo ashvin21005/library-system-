@@ -135,7 +135,7 @@ class BorrowerController extends Controller
                 'action' => $active ? 'borrower_activated' : 'borrower_deactivated',
                 'subject_type' => Borrower::class,
                 'subject_id' => $lockedBorrower->id,
-                'description' => ($active ? 'Activated ' : 'Deactivated ').$lockedBorrower->borrower_no.'.',
+                'description' => $active ? 'Activated a borrower account.' : 'Deactivated a borrower account.',
             ]);
         });
 
@@ -209,7 +209,7 @@ class BorrowerController extends Controller
             'action' => $action,
             'subject_type' => Borrower::class,
             'subject_id' => $borrower->id,
-            'description' => "Updated login access for {$borrower->borrower_no}.",
+            'description' => 'Updated login access for a borrower.',
         ]);
     }
 }
