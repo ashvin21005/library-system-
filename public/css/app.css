@@ -177,6 +177,311 @@ h2 {
     margin-bottom: 1.5rem;
 }
 
+.home-search {
+    max-width: 760px;
+}
+
+.home-search label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+}
+
+.home-search-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.home-search-row input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #8a969f;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.public-section {
+    margin-top: 1.5rem;
+}
+
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.section-heading a {
+    font-weight: 700;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 0.75rem;
+}
+
+.book-card {
+    display: flex;
+    min-width: 0;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.book-card-cover {
+    flex: 0 0 64px;
+}
+
+.book-card-content {
+    min-width: 0;
+}
+
+.book-card-content h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.book-card-author {
+    margin-bottom: 0.55rem;
+    color: var(--muted);
+}
+
+.availability-badge {
+    display: inline-flex;
+    max-width: 100%;
+    min-height: 28px;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.availability-badge.is-available {
+    border-color: #9ac9a5;
+    background: var(--ok-bg);
+    color: var(--ok-text);
+}
+
+.availability-badge.is-unavailable {
+    border-color: #e6b2b2;
+    background: var(--bad-bg);
+    color: var(--bad-text);
+}
+
+.empty-state {
+    padding: 1rem;
+    border: 1px dashed #9aa5ae;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+}
+
+.announcement-list {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.announcement-list li {
+    padding-left: 0.25rem;
+}
+
+.announcement-list a {
+    display: block;
+    font-weight: 700;
+}
+
+.catalog-panel {
+    padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.catalog-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+}
+
+.catalog-filters .form-field {
+    min-width: 0;
+    margin: 0;
+}
+
+.catalog-search-field {
+    grid-column: 1 / -1;
+}
+
+.catalog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.5rem;
+}
+
+.result-count {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.pagination-links {
+    align-items: center;
+    justify-content: center;
+}
+
+.pagination-control,
+.pagination-status {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--navy-dark);
+    text-decoration: none;
+}
+
+.pagination-control[aria-disabled="true"] {
+    color: var(--muted);
+}
+
+.pagination-status {
+    border-color: transparent;
+    background: transparent;
+    font-weight: 700;
+}
+
+.public-book-details,
+.policy-list {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+    gap: 0.55rem 1rem;
+    margin: 1.25rem 0;
+}
+
+.public-book-details dt,
+.policy-list dt {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.public-book-details dd,
+.policy-list dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.book-detail-author {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.book-synopsis,
+.announcement-body {
+    white-space: pre-line;
+}
+
+.shelf-list {
+    padding-left: 1.25rem;
+}
+
+.public-tabs {
+    margin-bottom: 1rem;
+}
+
+.announcement-cards {
+    display: grid;
+    gap: 1rem;
+}
+
+.announcement-card {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.announcement-card:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.announcement-card h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.announcement-card .eyebrow {
+    margin-bottom: 0.35rem;
+}
+
+.announcement-detail h1 {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.announcement-body {
+    overflow-wrap: anywhere;
+}
+
+.back-link {
+    margin-top: 2rem;
+}
+
+.public-prose > p {
+    max-width: 75ch;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 1.5rem;
+}
+
+.contact-details,
+.contact-form {
+    min-width: 0;
+}
+
+.contact-form {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+}
+
+.contact-form .form-field {
+    margin: 0 0 0.75rem;
+}
+
+.contact-form input[aria-invalid="true"],
+.contact-form textarea[aria-invalid="true"] {
+    border: 2px solid var(--bad-text);
+}
+
+.honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
 .eyebrow {
     margin-bottom: 0.5rem;
     color: var(--green);
@@ -726,6 +1031,59 @@ h2 {
 
     .borrower-details dd {
         margin-bottom: 0.65rem;
+    }
+
+    .home-search-row {
+        flex-direction: column;
+    }
+
+    .catalog-filters,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-search-field {
+        grid-column: auto;
+    }
+
+    .public-book-details,
+    .policy-list {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+    }
+
+    .public-book-details dd,
+    .policy-list dd {
+        margin-bottom: 0.65rem;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+    .public-header {
+        flex-wrap: wrap;
+    }
+
+    .public-header .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .public-navigation {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        padding-top: 0.5rem;
+    }
+
+    .public-navigation.is-open {
+        display: flex;
+    }
+
+    .public-navigation a {
+        padding: 0.5rem 0.25rem;
     }
 }
 

@@ -18,7 +18,10 @@ class InquiryFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->name(),
+            'contact' => fake()->safeEmail(),
+            'message' => fake()->paragraph(),
+            'read_at' => null,
         ];
     }
 }

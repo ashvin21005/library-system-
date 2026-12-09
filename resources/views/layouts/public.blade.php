@@ -21,6 +21,12 @@
         </button>
         <nav class="public-navigation" id="public-navigation" aria-label="Main navigation">
             <a href="{{ route('home') }}">Home</a>
+            <a href="{{ route('catalog.index') }}">Catalog</a>
+            <a href="{{ route('announcements.index') }}">Announcements</a>
+            <a href="{{ route('events.index') }}">Events</a>
+            <a href="{{ route('rules') }}">Borrowing rules</a>
+            <a href="{{ route('about') }}">About</a>
+            <a href="{{ route('contact') }}">Contact</a>
             <a href="{{ route('login') }}">Log in</a>
         </nav>
     </header>

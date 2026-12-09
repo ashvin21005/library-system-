@@ -10,10 +10,31 @@ use App\Http\Controllers\Inventory\BookCopyController;
 use App\Http\Controllers\Inventory\CategoryController;
 use App\Http\Controllers\Inventory\ShelfController;
 use App\Http\Controllers\Portal\LoanController as PortalLoanController;
+use App\Http\Controllers\Public\AnnouncementController;
+use App\Http\Controllers\Public\CatalogController;
+use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\InquiryController;
+use App\Http\Controllers\Public\PageController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
 
-Route::view('/', 'home')->name('home');
+Route::get('/', HomeController::class)->name('home');
+Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
+Route::get('/catalog/{book}', [CatalogController::class, 'show'])
+    ->whereNumber('book')
+    ->name('catalog.show');
+Route::get('/announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
+Route::get('/announcements/{announcement:slug}', [AnnouncementController::class, 'show'])
+    ->name('announcements.show');
+Route::get('/events', [AnnouncementController::class, 'events'])->name('events.index');
+Route::get('/events/{announcement:slug}', [AnnouncementController::class, 'showEvent'])
+    ->name('events.show');
+Route::get('/rules', [PageController::class, 'rules'])->name('rules');
+Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::post('/contact', [InquiryController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('contact.store');
 
 Route::get('/login', [SessionController::class, 'create'])
     ->middleware('active')

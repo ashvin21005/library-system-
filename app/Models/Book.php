@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CopyStatus;
 use App\Enums\GradeBand;
 use Database\Factories\BookFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -52,5 +53,15 @@ class Book extends Model
     public function scopeVisible(Builder $query): Builder
     {
         return $query->whereNull('archived_at');
+    }
+
+    public function scopeWithPublicCopyCounts(Builder $query): Builder
+    {
+        return $query->withCount([
+            'copies as public_copies_count' => static fn (Builder $copies) => $copies
+                ->where('status', '!=', CopyStatus::Withdrawn),
+            'copies as available_copies_count' => static fn (Builder $copies) => $copies
+                ->where('status', CopyStatus::Available),
+        ]);
     }
 }
