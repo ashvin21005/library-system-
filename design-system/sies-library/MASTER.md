@@ -51,7 +51,7 @@ Use the semantic status colors consistently; do not communicate state by color a
 - Public body text: 17px. Signed-in dashboard and borrower portal: 15px.
 - Use a clear weight and size hierarchy; body copy should remain comfortable and headings compact.
 - Base spacing on 4px increments: 4, 8, 12, 16, 24, 32, 48, 64px.
-- Standard card radius: 10px. Use restrained borders and soft shadows only where they clarify grouping.
+- Use 8px radii for controls, 12px for book/report cards, and 14px for larger panels. Use restrained borders and soft shadows only where they clarify grouping.
 
 ## Shared components
 
