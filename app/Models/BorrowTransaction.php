@@ -52,6 +52,11 @@ class BorrowTransaction extends Model
         return $this->belongsTo(User::class, 'issued_by');
     }
 
+    public function receivedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'received_by');
+    }
+
     public function scopeOpen(Builder $query): Builder
     {
         return $query->where('status', LoanStatus::Open);
@@ -61,5 +66,11 @@ class BorrowTransaction extends Model
     {
         return $query->where('status', LoanStatus::Open)
             ->whereDate('due_date', '<', now()->toDateString());
+    }
+
+    public function scopeDueToday(Builder $query): Builder
+    {
+        return $query->where('status', LoanStatus::Open)
+            ->whereDate('due_date', now()->toDateString());
     }
 }

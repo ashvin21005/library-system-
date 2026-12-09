@@ -79,4 +79,9 @@ class BorrowerPolicy
     {
         return $user->role === UserRole::Admin;
     }
+
+    public function activate(User $user, Borrower $borrower): bool
+    {
+        return $user->role === UserRole::Admin;
+    }
 }

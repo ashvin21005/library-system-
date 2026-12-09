@@ -31,7 +31,7 @@ class SaveBookCopyRequest extends FormRequest
             'acquired_at' => ['nullable', 'date'],
             'status' => $this->isMethod('post')
                 ? ['prohibited']
-                : ['sometimes', Rule::in(['available', 'damaged', 'lost', 'withdrawn'])],
+                : ['sometimes', Rule::in(['available', 'damaged', 'withdrawn'])],
         ];
     }
 }

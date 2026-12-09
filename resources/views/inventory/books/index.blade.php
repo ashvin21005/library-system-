@@ -45,9 +45,9 @@
                             <td>{{ $book->copies_count }}</td>
                             <td>
                                 @if ($book->archived_at)
-                                    <span class="status-badge">Archived</span>
+                                    <span class="status-badge status-archived">Archived</span>
                                 @else
-                                    <span class="status-badge">Active</span>
+                                    <span class="status-badge status-active">Active</span>
                                 @endif
                             </td>
                             <td>

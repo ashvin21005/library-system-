@@ -43,4 +43,9 @@ class Borrower extends Model
     {
         return $this->hasMany(BorrowTransaction::class);
     }
+
+    public function fullName(): string
+    {
+        return trim($this->first_name.' '.$this->last_name);
+    }
 }
